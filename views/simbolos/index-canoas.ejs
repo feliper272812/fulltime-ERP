@@ -1,0 +1,53 @@
+<!-- =========================================================
+  ARQUIVO: views/index/index-canoas.ejs
+  Canoas - RS (Layout Padrao Responsivo + MySQL Vitrine)
+  Autor: Felipe Rodrigues - FullTime Technology
+========================================================= -->
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="auto">
+<head>
+  <%- include('../partials/head', { pageTitle: 'Canoas - RS' }) %>
+  <style>
+    html, body { height: 100%; overflow: hidden !important; }
+    #vitrineCard {
+      position: fixed !important;
+      top: calc(var(--navbar-height, 56px) + 6px) !important;
+      bottom: 36px !important;
+      left: 12px !important;
+      right: 12px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+    #vitrineCard > .card-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+
+  <main class="container-fluid">
+    <div id="vitrineCard" class="card card-custom border-0">
+      <div class="card-header bg-success text-white">
+        <h3 class="mb-0 text-center">Canoas - RS</h3>
+      </div>
+      <div class="card-body px-4 py-3">
+        <div class="coin-container m-0">
+          <div class="coin" id="coinLogo" style="<%= (typeof vitrine !== 'undefined' && vitrine.styleVars) ? vitrine.styleVars : '' %>" title="Clique para pausar ou retomar a rotação">
+            <img src="<%= (typeof vitrine !== 'undefined' && vitrine.imagemUrl) ? vitrine.imagemUrl : '/images/Logotipos/AA-logo-Canoas-transparente.png' %>" alt="Canoas - RS">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <%- include('../partials/scripts') %>
+  <script>document.addEventListener('DOMContentLoaded', () => { if (window.FTUtils) window.FTUtils.iniciarMoeda3D('coinLogo'); });</script>
+</body>
+</html>

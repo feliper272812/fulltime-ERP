@@ -1,0 +1,288 @@
+<!-- =========================================================
+  ARQUIVO: views/pdv/frenteDeCaixa.ejs
+
+  TELA DE FRENTE DE CAIXA PDV COM IMPRESSÃO DE CUPOM CORRIGIDA
+
+  Tecnologias:
+- HTML5
+- CSS3
+- Bootstrap 5.3
+- ExpressJS
+- EJS (Embedded JavaScript)
+
+  Tema:
+- Light
+- Dark
+- Auto
+
+  Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
+========================================================= -->
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="auto">
+<head>
+    <%- include('../partials/head', { pageTitle: 'PDV - Frente de Caixa' }) %>
+
+  <style>
+    html, body {
+      height: 100vh !important;
+      margin: 0;
+      overflow: hidden !important;
+    }
+    body {
+      background-color: #f5f7fb;
+      display: flex;
+      flex-direction: column;
+      padding: calc(var(--navbar-height, 56px) + 6px) 12px 28px 12px !important;
+    }
+    [data-bs-theme="dark"] body {
+      background-color: #121212;
+    }
+    .pdv-container {
+      position: fixed !important;
+      top: calc(var(--navbar-height, 56px) + 16px) !important;
+      bottom: 42px !important;
+      left: 12px !important;
+      right: 12px !important;
+      display: flex !important;
+      align-items: stretch !important;
+      gap: 12px !important;
+      height: auto !important;
+      overflow: hidden !important;
+    }
+    .pdv-left {
+      width: 60%;
+      padding: 15px;
+      height: 100%;
+      display: flex !important;
+      flex-direction: column !important;
+      border: 1px solid var(--bs-border-color);
+      border-radius: 12px;
+      background-color: var(--bs-body-bg);
+      overflow: hidden !important;
+    }
+    .pdv-left .sticky-top {
+      position: static !important;
+      background-color: var(--bs-body-bg) !important;
+      padding: 10px 15px !important;
+      margin-top: -15px !important;
+      margin-left: -15px !important;
+      margin-right: -15px !important;
+      margin-bottom: 15px !important;
+      border-bottom: 1px solid var(--bs-border-color) !important;
+      flex-shrink: 0 !important;
+    }
+    #listaProdutos {
+      flex: 1 !important;
+      overflow-y: auto !important;
+      padding-right: 5px !important;
+    }
+    .pdv-right {
+      width: 40%;
+      border: 1px solid var(--bs-border-color);
+      border-radius: 12px;
+      display: flex !important;
+      flex-direction: column !important;
+      padding: 12px 15px 6px 15px !important;
+      height: 100% !important;
+    }
+    #carrinho {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+    }
+    .produto-card {
+      cursor: pointer;
+      transition: .2s;
+    }
+    .produto-card:hover {
+      transform: scale(1.02);
+    }
+    .total-box {
+      font-size: 26px;
+      font-weight: bold;
+    }
+    .carrinho-linha {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .carrinho-nome {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 45%;
+    }
+    .carrinho-pontos {
+      flex-grow: 1;
+      border-bottom: 2px dotted var(--bs-border-color);
+      margin: 0 8px;
+      position: relative;
+      top: 4px;
+    }
+    .carrinho-valores {
+      white-space: nowrap;
+      text-align: right;
+    }
+    #area-impressao-cupom {
+      display: none;
+    }
+    @media print {
+      @page {
+        margin: 5mm;
+      }
+      html, body {
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      body > *:not(#area-impressao-cupom) {
+        display: none !important;
+      }
+      #area-impressao-cupom {
+        display: block !important;
+        position: static !important;
+        width: 80mm !important;
+        max-width: 100% !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+        color: #000 !important;
+        background: #fff !important;
+        padding: 4px !important;
+        margin: 0 !important;
+      }
+      #area-impressao-cupom .cupom-tracejado {
+        border-top: 1px dashed #000 !important;
+        margin: 6px 0 !important;
+      }
+      #area-impressao-cupom .cupom-item-linha {
+        display: flex !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+        width: 100% !important;
+        margin-bottom: 2px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <% const empresaPdv = (typeof empresa !== 'undefined' && empresa) ? empresa : {}; %>
+
+  <!-- AREA OCULTA PARA EMISSÃO DO CUPOM IMPRESSO -->
+  <div id="area-impressao-cupom" data-nome-fantasia="<%= empresaPdv.nomeFantasia || '' %>" data-razao-social="<%= empresaPdv.razaoSocial || '' %>" data-cnpj="<%= empresaPdv.cnpj || '' %>" data-telefone="<%= empresaPdv.telefone || '' %>" data-cidade="<%= empresaPdv.cidade || '' %>" data-uf="<%= empresaPdv.uf || '' %>"></div>
+
+  <!-- MODAL DE ESCANEAMENTO DE CÓDIGO DE BARRAS (CÂMERA + ARQUIVO LOCAL) -->
+  <div class="modal fade" id="modalScanner" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header pb-2">
+          <h5 class="modal-title">📷 Escanear Produto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body pt-2">
+          <ul class="nav nav-tabs mb-3" id="scannerTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="camera-tab" data-bs-toggle="tab" data-bs-target="#aba-camera" type="button" role="tab" aria-controls="aba-camera" aria-selected="true">
+                🎥 Via Câmera
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="arquivo-tab" data-bs-toggle="tab" data-bs-target="#aba-arquivo" type="button" role="tab" aria-controls="aba-arquivo" aria-selected="false">
+                📁 Upload de Imagem
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="scannerTabsContent">
+            <div class="tab-pane fade show active" id="aba-camera" role="tabpanel" aria-labelledby="camera-tab">
+              <div id="leitor-camera" style="width: 100%;"></div>
+              <p class="text-muted small mt-2 mb-0 text-center">Aponte a câmera para o código de barras.</p>
+            </div>
+
+            <div class="tab-pane fade" id="aba-arquivo" role="tabpanel" aria-labelledby="arquivo-tab">
+              <div class="card p-3 text-center border-dashed">
+                <label for="leitor-arquivo-input" class="form-label fw-bold text-success mb-2">Selecione ou tire uma foto do código</label>
+                <input class="form-control" type="file" id="leitor-arquivo-input" accept="image/*">
+                <div id="feedback-arquivo" class="small text-muted mt-2">Formatos aceitos: JPG, PNG, WebP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <%- include('../partials/nav-sistema') %>
+  </header>
+  <div class="pdv-container">
+    <!-- ESQUERDA - CATÁLOGO DE PRODUTOS -->
+    <div class="pdv-left">
+      <div class="sticky-top p-2 mb-2 bg-body" style="z-index: 1020; margin-top: -15px; margin-left: -15px; margin-right: -15px; padding-top: 15px !important; padding-bottom: 15px !important; padding-left: 15px !important; padding-right: 15px !important;">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <input type="text" inputmode="decimal" id="quant" class="form-control" style="border: 1px solid #198754 !important; box-shadow: none !important; width: 5rem !important;" placeholder="📋 Qtd" oninput="quantidadeProduto()">
+          <input type="text" id="busca" class="form-control" style="border: 1px solid #198754 !important; box-shadow: none !important; width: 18rem !important;" placeholder="🔎 Buscar código de barras, nome..." oninput="filtrarProdutos()" onkeydown="if(event.key === 'Enter') processarCodigoBarras()">
+          <input type="text" id="exibirDescricao" class="form-control bg-body-secondary text-muted" style="border: 1px solid #198754 !important; box-shadow: none !important; width: 16rem !important;" placeholder="📄 Descrição do Produto" disabled>
+          <input type="text" id="exibirUnidade" class="form-control bg-body-secondary text-muted" style="border: 1px solid #198754 !important; box-shadow: none !important; width: 6rem !important;" placeholder="⚖️ UNID / Kg" disabled>
+          <button type="button" class="btn btn-outline-success" style="border: 1px solid #198754 !important; white-space: nowrap;" onclick="abrirScanner()" title="Escanear código de barras pela câmera"> 📷 Escanear </button>
+          <button type="button" class="btn btn-success" style="border: 1px solid #198754 !important; white-space: nowrap;" onclick="buscarProduto()">Buscar</button>
+        </div>
+      </div>
+      <div id="listaProdutos" class="row g-2"></div>
+    </div>
+    <!-- DIREITA - CARRINHO COMPACTO -->
+    <div class="pdv-right bg-body text-body" id="carrinho-container">
+      <div class="border-bottom pb-2 mb-2">
+        <div class="fw-bold text-success text-uppercase small"><%= empresaPdv.nomeFantasia || 'FullTime Technology' %></div>
+        <div class="text-muted" style="font-size: 0.75rem;"><%= empresaPdv.razaoSocial || '' %><% if (empresaPdv.cnpj) { %> &bull; CNPJ: <%= empresaPdv.cnpj %><% } %></div>
+      </div>
+      <div class="border-bottom pb-2 mb-2 d-flex align-items-center justify-content-between gap-2">
+        <div class="small text-truncate">
+          <span class="text-muted">Cliente:</span>
+          <strong id="pdvClienteNome" data-cliente-id="" data-cliente-doc="">Consumidor Final</strong>
+        </div>
+        <div class="btn-group btn-group-sm flex-shrink-0">
+          <button type="button" class="btn btn-outline-success py-0" onclick="abrirBuscaCliente({ onSelecionar: c => { const el = document.getElementById('pdvClienteNome'); el.textContent = c.nomeRazao + (c.documentoFormatado ? ' (' + c.documentoFormatado + ')' : ''); el.dataset.clienteId = c.id; el.dataset.clienteDoc = c.documentoFormatado || ''; } })">🔍 Cliente</button>
+          <button type="button" class="btn btn-outline-secondary py-0" title="Limpar cliente" onclick="const el = document.getElementById('pdvClienteNome'); el.textContent = 'Consumidor Final'; el.dataset.clienteId = ''; el.dataset.clienteDoc = '';">✖</button>
+        </div>
+      </div>
+      <h5 class="fw-bold border-bottom pb-2">🛒 Carrinho</h5>
+      <div id="carrinho" class="flex-grow-1 overflow-auto pe-1 my-2"></div>
+      <hr class="my-2 text-secondary">
+      <div style="margin-top: auto !important; padding-bottom: 0 !important;">
+        <div class="total-box d-flex justify-content-between align-items-center">
+          <span>Total:</span>
+          <div>
+            <span class="text-success">R$ </span>
+            <span id="total" class="text-success">0,00</span>
+          </div>
+        </div>
+
+        <div class="row g-2 mt-1 mb-0">
+          <div class="col-6">
+            <button class="btn btn-outline-danger w-100 fw-bold py-2 shadow-sm" onclick="cancelarVenda()"> ❌ Cancelar Venda </button>
+          </div>
+          <div class="col-6">
+            <button class="btn btn-success w-100 fw-bold py-2 shadow-sm" onclick="finalizarVenda()"> 💳 Finalizar Venda </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ FIXO (FOOTER) -->
+  <%- include('../partials/footer') %>
+
+  <%- include('../partials/scripts') %>
+
+  <!-- Biblioteca de leitura de código de barras via câmera -->
+  <script src="/js/html5-qrcode.min.js"></script>
+  <script src="/js/pdv/pdv.js"></script>
+  <script src="/js/pdv/scanner.js"></script>
+  <script src="/js/pdv/frenteDeCaixa.js"></script>
+
+  <script src="/js/buscar-cliente-modal.js"></script>
+</body>
+</html>

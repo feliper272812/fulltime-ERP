@@ -1,0 +1,157 @@
+<!-- =========================================================
+  ARQUIVO: views/orcamentos/tabOrcamentos.ejs
+
+  TABELA E CONSULTA DE ORÇAMENTOS CADASTRADOS
+
+  Tecnologias:
+- HTML5
+- CSS3
+- Bootstrap 5.3
+- ExpressJS
+- EJS (Embedded JavaScript)
+
+  Tema:
+- Light
+- Dark
+- Auto
+
+  Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
+========================================================= -->
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="auto">
+<head>
+    <%- include('../partials/head', { pageTitle: 'Consulta de Orçamentos' }) %>
+    <style>
+        .btn-xs { padding: 1px 5px; font-size: .72rem; border-radius: 3px; font-weight: 600; }
+        .orcamentos-table th, .orcamentos-table td { white-space: nowrap; }
+        .orcamentos-table .action-cell { padding-right: 1.25rem !important; }
+    </style>
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <%
+        const usuarioTabela = (typeof usuarioLogado !== 'undefined' && usuarioLogado) ? usuarioLogado : null;
+        const perfilAtual = usuarioTabela ? (usuarioTabela.perfil || 'admin') : 'admin';
+
+        const checarPermissaoOrcamento = (acao) => {
+            if (typeof temPermissao === 'function') {
+                return temPermissao('orcamentos', acao);
+            }
+            if (perfilAtual === 'admin' || perfilAtual === 'gerente') return true;
+            return acao === 'visualizar' || acao === 'exportar';
+        };
+
+        const podeVisualizarOrcamento = checarPermissaoOrcamento('visualizar');
+        const podeCriarOrcamento = checarPermissaoOrcamento('criar');
+        const podeEditarOrcamento = checarPermissaoOrcamento('editar');
+        const podeExcluirOrcamento = checarPermissaoOrcamento('excluir');
+
+        const listaOrcamentos = (typeof orcamentos !== 'undefined' && Array.isArray(orcamentos)) ? orcamentos : [];
+        const mensagemTabela = (typeof mensagem !== 'undefined' && mensagem) ? mensagem : null;
+        const buscaTabela = (typeof busca !== 'undefined' && busca) ? busca : '';
+        const queryExportacao = new URLSearchParams({ q: buscaTabela }).toString();
+        const formatarPreco = (typeof formatarMoeda === 'function') ? formatarMoeda : (v) => v ?? '0,00';
+        const formatarData = (typeof formatarDataBR === 'function') ? formatarDataBR : (v) => v || '';
+    %>
+
+    <main class="container-fluid py-2">
+        <div class="card card-custom border-0 shadow-sm">
+            <div class="card-header bg-success text-white d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <h3 class="mb-0 fs-4">Tabela de Orçamentos</h3>
+                <% if (!podeEditarOrcamento && !podeCriarOrcamento) { %>
+                    <span class="badge text-bg-warning text-dark">Perfil de Consulta</span>
+                <% } %>
+            </div>
+
+            <%- include('../partials/erp-toolbar', {
+                toolbar: {
+                    departamento: 'orcamentos',
+                    sticky: true,
+                    acoes: [
+                        { tipo: 'link', texto: 'Novo', icone: '🆕', classe: 'btn-success', href: '/orcamentos/novo', permissao: 'criar' },
+                        { tipo: 'link', texto: 'JSON', icone: '⬇', classe: 'btn-warning fw-bold text-dark', href: '/orcamentos/exportar.json?' + queryExportacao, permissao: 'exportar' },
+                        { tipo: 'link', texto: 'CSV', icone: '📊', classe: 'btn-outline-success', href: '/orcamentos/exportar.csv?' + queryExportacao, permissao: 'exportar' }
+                    ],
+                    total: listaOrcamentos.length,
+                    labelTotal: 'Total',
+                    busca: {
+                        action: '/orcamentos',
+                        name: 'q',
+                        valor: buscaTabela,
+                        placeholder: 'Pesquisar por cliente ou ID',
+                        ariaLabel: 'Pesquisar orçamentos',
+                        temFiltroAtivo: Boolean(buscaTabela),
+                        urlLimpar: '/orcamentos'
+                    }
+                }
+            }) %>
+
+            <div class="card-body pt-2">
+                <% if (mensagemTabela) { %>
+                    <div class="alert alert-success alert-dismissible fade show" role="status">
+                        <%= mensagemTabela %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                    </div>
+                <% } %>
+
+                <% if (listaOrcamentos.length === 0) { %>
+                    <div class="alert alert-info mb-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <span>Nenhum orçamento encontrado<% if (buscaTabela) { %> para "<%= buscaTabela %>"<% } %>.</span>
+                        <div class="d-flex gap-2">
+                            <% if (buscaTabela) { %>
+                                <a class="btn btn-sm btn-outline-secondary" href="/orcamentos">Limpar filtro</a>
+                            <% } %>
+                            <% if (podeCriarOrcamento) { %>
+                                <a class="btn btn-sm btn-success" href="/orcamentos/novo">Cadastrar agora</a>
+                            <% } %>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <div class="table-responsive shadow-sm rounded border bg-body">
+                        <table class="table table-hover table-striped table-sm align-middle mb-0 orcamentos-table" style="font-size:.92rem">
+                            <thead class="table-dark text-uppercase" style="font-size:.8rem;letter-spacing:.5px">
+                                <tr>
+                                    <th class="ps-2">ID</th>
+                                    <th>Ações</th>
+                                    <th>Cliente</th>
+                                    <th class="text-center">Qtd. Itens</th>
+                                    <th class="text-end">Valor Total</th>
+                                    <th>Cadastro</th>
+                                    <th class="pe-2">Alteração</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% listaOrcamentos.forEach(orcamento => { %>
+                                    <tr>
+                                        <td class="ps-2 fw-bold text-secondary">#<%= orcamento.id %></td>
+                                        <td class="text-nowrap action-cell">
+                                            <% if (podeEditarOrcamento) { %>
+                                                <a class="btn btn-xs btn-outline-primary" href="/orcamentos/<%= orcamento.id %>/editar" title="Editar orçamento">Editar</a>
+                                            <% } else if (podeVisualizarOrcamento) { %>
+                                                <a class="btn btn-xs btn-outline-secondary" href="/orcamentos/<%= orcamento.id %>/editar" title="Visualizar ou imprimir orçamento">Ver</a>
+                                            <% } %>
+
+                                            <% if (podeExcluirOrcamento) { %>
+                                                <form class="d-inline" method="post" action="/orcamentos/<%= orcamento.id %>/excluir" onsubmit="return confirm('Excluir permanentemente o orçamento #<%= orcamento.id %>?')">
+                                                    <button class="btn btn-xs btn-outline-danger" type="submit" title="Excluir orçamento">Excluir</button>
+                                                </form>
+                                            <% } %>
+                                        </td>
+                                        <td class="fw-medium text-body"><%= orcamento.cliente %></td>
+                                        <td class="text-center"><span class="badge text-bg-secondary px-2 py-1"><%= orcamento.qtdItens %> itens</span></td>
+                                        <td class="text-end fw-bold text-success"><%= formatarPreco(orcamento.valorTotal) %></td>
+                                        <td><%= formatarData(orcamento.dataCadastro) || '—' %></td>
+                                        <td class="pe-2"><%= formatarData(orcamento.dataAlteracao) || '—' %></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+    <%- include('../partials/footer') %>
+    <%- include('../partials/scripts') %>
+</body>
+</html>
