@@ -56,7 +56,7 @@
 </head>
 <body>
 
-  <%- include('../partials/nav-sistema') %>
+  <%- include('../partials/navbar') %>
   <%
     const usuarioAtualEmp = (typeof usuarioLogado !== 'undefined' && usuarioLogado) ? usuarioLogado : null;
     const perfilAtualEmp = usuarioAtualEmp ? (usuarioAtualEmp.perfil || 'admin') : 'admin';

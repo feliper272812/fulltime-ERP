@@ -1,8 +1,15 @@
 /* =========================================================
-   ARQUIVO: routes/axRoutes.js
-   Camada de Agent Experience (AX) - Endpoints semânticos JSON para Agentes de IA
-   Suporta Sessão Web (express-session) ou Header X-Agent-Token (.env)
-   Autor: Felipe Rodrigues - FullTime Technology
+  ARQUIVO: routes/axRoutes.js
+
+  CAMADA DE AGENT EXPERIENCE (AX) - ENDPOINTS SEMÂNTICOS PARA AGENTES DE IA
+
+  Tecnologias:
+- Node.js
+- ExpressJS
+- MySQL2
+- Crypto (Timing-Safe Token)
+
+  Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
 ========================================================= */
 
 const express = require('express');
@@ -43,7 +50,7 @@ function autorizarAgenteOuSessao(req, res, next) {
   return exigirAutenticacao(req, res, next);
 }
 
-// 1. Endpoint de saúde e telemetria do sistema (público para descoberta e monitoramento)
+// 1. Endpoint de saúde e telemetria do ERP (público para descoberta e monitoramento)
 router.get('/status', async (req, res) => {
   const inicio = Date.now();
   let mysqlStatus = 'desconectado';
@@ -67,7 +74,7 @@ router.get('/status', async (req, res) => {
   }
 
   res.json({
-    sistema: 'fulltime-node',
+    sistema: 'fulltime-ERP',
     empresa: 'FullTime Technology',
     status: 'online',
     timestamp: new Date().toISOString(),
@@ -80,24 +87,21 @@ router.get('/status', async (req, res) => {
       totalTabelas,
     },
     modulosAtivos: [
-      { nome: 'VideoChat WebRTC', rota: '/video-chat', tipo: 'tempo-real' },
-      { nome: 'Apresentador PiP', rota: '/apresentador', tipo: 'tempo-real' },
-      { nome: 'PDV', rota: '/pdv', tipo: 'erp' },
-      { nome: 'Ordens de Serviço', rota: '/os', tipo: 'erp' },
-      { nome: 'Produtos e Orçamentos', rota: '/', tipo: 'erp' },
+      { nome: 'Clientes', rota: '/clientes', tipo: 'erp' },
       { nome: 'Fornecedores', rota: '/fornecedores', tipo: 'erp' },
-      { nome: 'Conversor WebM/MP4', rota: '/conversor-webm-mp4', tipo: 'utilitario' },
-      { nome: 'Remover Fundo', rota: '/remover-fundo', tipo: 'utilitario' },
-      { nome: 'JSON Reader 5', rota: '/jsonreader5', tipo: 'utilitario' },
+      { nome: 'Produtos', rota: '/produtos', tipo: 'erp' },
+      { nome: 'Orçamentos', rota: '/orcamentos', tipo: 'erp' },
+      { nome: 'Ordens de Serviço', rota: '/os', tipo: 'erp' },
+      { nome: 'Usuários', rota: '/usuarios', tipo: 'erp' },
+      { nome: 'Empresa', rota: '/empresa', tipo: 'erp' },
     ],
   });
 });
-
 // 2. Manifesto de capacidades AX (contrato estruturado para Agentes de IA)
 router.get('/manifest', (req, res) => {
   res.json({
     protocolo: 'AX-Manifest/1.0',
-    sistema: 'fulltime-node',
+    sistema: 'fulltime-ERP',
     llmsTxt: '/llms.txt',
     autenticacao: {
       metodosAceitos: ['express-session', 'header:X-Agent-Token'],
@@ -110,7 +114,7 @@ router.get('/manifest', (req, res) => {
         metodo: 'GET',
         endpoint: '/api/ax/status',
         autenticacaoNecessaria: false,
-        descricao: 'Retorna disponibilidade do servidor Node.js, conexão MySQL e lista de módulos.',
+        descricao: 'Retorna disponibilidade do servidor Node.js, conexão MySQL e lista de módulos ERP.',
       },
       {
         id: 'inspecionar_schema_mysql',

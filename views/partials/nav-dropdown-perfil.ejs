@@ -1,7 +1,7 @@
 <!-- =========================================================
   ARQUIVO: views/partials/nav-dropdown-perfil.ejs
 
-  DROPDOWN DO PERFIL E ATALHOS DO SISTEMA COM PERMISSÕES
+  DROPDOWN DO PERFIL E ATALHOS DO ERP COM PERMISSÕES
 
   Tecnologias:
 - HTML5
@@ -52,7 +52,6 @@
       <li><h6 class="dropdown-header"><%= usuario.usuario %> (<%= usuario.departamento %>)</h6></li>
       <li><hr class="dropdown-divider" /></li>
     <% } %>
-    <li><a class="dropdown-item" href="/about">Sobre a FullTime</a></li>
 
     <% if (podeAcaoDropdown('empresa', 'visualizar')) { %>
       <li><a class="dropdown-item fw-semibold text-success" href="/empresa">🏢 Dados da Empresa</a></li>
@@ -101,19 +100,6 @@
     <% } %>
 
     <li><hr class="dropdown-divider" /></li>
-    <li><a class="dropdown-item" href="/terra">Terra</a></li>
-    <li><a class="dropdown-item" href="/fulltime">FullTime</a></li>
-    <li><a class="dropdown-item" href="/brasil">Brasil</a></li>
-    <li><a class="dropdown-item" href="/rs">Rio Grande do Sul</a></li>
-    <li><a class="dropdown-item" href="/canoas">Canoas</a></li>
-    <li><a class="dropdown-item" href="/sesc">SESC</a></li>
-    <li><a class="dropdown-item" href="/constantino">Constantino</a></li>
-    <li><a class="dropdown-item" href="/pt">PT</a></li>
-    <li><hr class="dropdown-divider" /></li>
-    <li><a class="dropdown-item" href="/felipe">Felipe Rodrigues</a></li>
-    <li><a class="dropdown-item" href="/gabriel-constantino">Gabriel Constantino</a></li>
-    <li><a class="dropdown-item" href="/video-chat">Video Chat</a></li>
-    <li><a class="dropdown-item" href="#">Perfil</a></li>
     <li><a id="btnSair" class="dropdown-item text-danger" href="/logout">Sair</a></li>
   </ul>
 </div>

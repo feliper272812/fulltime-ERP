@@ -1,7 +1,7 @@
 <!-- =========================================================
   ARQUIVO: views/partials/navbar.ejs
 
-  BARRA DE NAVEGAÇÃO FIXA (NAVBAR) COM CONTROLE DE PERMISSÕES
+  BARRA DE NAVEGAÇÃO FIXA (NAVBAR) DO ERP COM CONTROLE DE PERMISSÕES
 
   Tecnologias:
 - HTML5
@@ -63,7 +63,9 @@
         <% if (podeVerModuloNav('usuarios')) { %>
           <li class="nav-item"><a class="nav-link text-light<%= rotaAtualNavbar.startsWith('/usuarios') ? ' active fw-semibold' : '' %>" href="/usuarios">Usuários</a></li>
         <% } %>
-        <li class="nav-item"><a class="nav-link text-light" href="/index-sistema">Sistema</a></li>
+        <% if (podeVerModuloNav('empresa')) { %>
+          <li class="nav-item"><a class="nav-link text-light<%= rotaAtualNavbar.startsWith('/empresa') ? ' active fw-semibold' : '' %>" href="/empresa">Empresa</a></li>
+        <% } %>
       </ul>
 
       <%- include('./nav-dropdown-tema') %>

@@ -1,4 +1,4 @@
-﻿<!-- =========================================================
+<!-- =========================================================
   ARQUIVO: views/index/index.ejs
 
   TELA INICIAL DE SISTEMA COM LOGIN AUTÊNTICO POR BANCO MYSQL
@@ -81,7 +81,7 @@ Tema:
 <% const qtdUsuariosIndex = (typeof locals !== 'undefined' && Number.isFinite(Number(locals.totalUsuarios))) ? Number(locals.totalUsuarios) : 0; %>
 <body class="d-flex flex-column h-100 <%= usuarioIndex ? '' : 'autenticacao-pendente' %>">
 
-    <%- include('../partials/nav-sistema') %>
+    <%- include('../partials/navbar') %>
 
     <div class="d-flex justify-content-center align-items-center terra-wrapper">
         <img src="/images/Logotipos/Terra-Girando2-sem-fundo.gif"

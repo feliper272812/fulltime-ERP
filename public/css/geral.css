@@ -44,7 +44,7 @@
         margin-top: -1px;
         overflow-x: auto;
         text-align: center;
-        white-space: nowrap;
+        white-space: nowrap !important;
         -webkit-overflow-scrolling: touch;
       }
       .btn-bd-primary {
@@ -207,3 +207,16 @@
             display: block !important;
         }
 
+
+/* ==============================================
+   TABELAS ERP - CABEÇALHO E LINHAS EM 1 LINHA
+============================================== */
+.table-responsive > table.table {
+    width: max-content;
+    min-width: 100%;
+}
+
+.table-responsive > table.table th,
+.table-responsive > table.table td {
+    white-space: nowrap !important;
+}

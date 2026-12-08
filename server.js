@@ -1,7 +1,7 @@
 /* =========================================================
   ARQUIVO: server.js
 
-  SERVIDOR WEB EM JAVASCRIPT (MODULARIZADO)
+  SERVIDOR WEB EM JAVASCRIPT - FULLTIME ERP
 
   Tecnologias:
 - Node.js
@@ -43,18 +43,12 @@ const {
   CREATE_TABLE_ORCAMENTO_ITENS_SQL
 } = require('./private/js/orcamentos-schema');
 const { CREATE_TABLE_ORDENS_SERVICO_SQL } = require('./private/js/ordens-servico-schema');
-const {
-  CREATE_TABLE_EDICOES_SQL,
-  CREATE_TABLE_MATERIAS_SQL
-} = require('./private/js/news-schema');
 
-const { dbConfig, DB_NAME, exigirAutenticacao, pool } = require('./private/js/shared');
+const { dbConfig, DB_NAME, pool } = require('./private/js/shared');
 const { obterEmpresaAtiva } = require('./private/js/empresa-config');
 const { carregarPermissoes } = require('./middlewares/permissoesMiddleware');
-const { registerNewsRoutes } = require('./routes/news');
-const { registerMarkdownEditorRoutes } = require('./routes/markdown-editor');
 
-// Importação dos módulos de rotas
+// Importação dos módulos de rotas do ERP
 const indexRoutes = require('./routes/index');
 const usuariosRoutes = require('./routes/usuarios');
 const empresaRoutes = require('./routes/empresa');
@@ -63,16 +57,7 @@ const fornecedoresRoutes = require('./routes/fornecedores');
 const produtosRoutes = require('./routes/produtos');
 const orcamentosRoutes = require('./routes/orcamentos');
 const ordensServicoRoutes = require('./routes/ordens-servico');
-const conversorWebmMp4Routes = require('./routes/conversor-webm-mp4');
-const apresentadorRoutes = require('./routes/apresentador');
-const pdvRoutes = require('./routes/pdv');
-const jsonreader5Routes = require('./routes/jsonreader5');
-const removerFundoRoutes = require('./routes/remover-fundo');
-const videoChatRoutes = require('./routes/video-chat');
-
-/* /////////////////////////////////////////////////////////////////////// */
 const axRoutes = require('./routes/axRoutes');
-/* /////////////////////////////////////////////////////////////////////// */
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -97,7 +82,7 @@ try {
   pinoPrettyDisponivel = false;
 }
 
-const logFileBase = path.join(logsDir, `fulltime-${PORT}`);
+const logFileBase = path.join(logsDir, `fulltime-erp-${PORT}`);
 const loggerTargets = [
   {
     target: 'pino-roll',
@@ -112,7 +97,6 @@ const loggerTargets = [
     }
   }
 ];
-
 if (process.env.NODE_ENV !== 'production' && pinoPrettyDisponivel) {
   loggerTargets.push({
     target: 'pino-pretty',
@@ -171,6 +155,7 @@ app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 app.use(express.json({ limit: '25mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/imagens', express.static(path.join(__dirname, 'public', 'images')));
+
 // Migração e inicialização do banco MySQL
 async function migrarSenhasUsuarios(conn) {
   let [colunas] = await conn.query('SHOW COLUMNS FROM usuarios');
@@ -204,7 +189,6 @@ async function migrarSenhasUsuarios(conn) {
   }
   await conn.query('ALTER TABLE usuarios MODIFY COLUMN senha_hash VARCHAR(255) NOT NULL');
 }
-
 async function inicializarBanco() {
   const conn = await mysql.createConnection(dbConfig);
   try {
@@ -283,13 +267,10 @@ async function inicializarBanco() {
     await conn.query(CREATE_TABLE_ORCAMENTOS_SQL);
     await conn.query(CREATE_TABLE_ORCAMENTO_ITENS_SQL);
     await conn.query(CREATE_TABLE_ORDENS_SERVICO_SQL);
-    await conn.query(CREATE_TABLE_EDICOES_SQL);
-    await conn.query(CREATE_TABLE_MATERIAS_SQL);
   } finally {
     await conn.end();
   }
 }
-
 async function iniciarServidor() {
   await inicializarBanco();
 
@@ -330,9 +311,6 @@ async function iniciarServidor() {
 
   app.use(carregarPermissoes);
 
-  registerMarkdownEditorRoutes(app, { exigirAutenticacao, projectDir: __dirname });
-  registerNewsRoutes(app, { mysql, dbConfig, DB_NAME, exigirAutenticacao });
-
   app.use('/', indexRoutes);
   app.use('/usuarios', usuariosRoutes);
   app.use('/empresa', empresaRoutes);
@@ -341,20 +319,10 @@ async function iniciarServidor() {
   app.use('/', produtosRoutes);
   app.use('/', orcamentosRoutes);
   app.use('/os', ordensServicoRoutes);
-  app.use('/conversor-webm-mp4', conversorWebmMp4Routes);
-  app.use('/apresentador', apresentadorRoutes);
-
-  /* ////////////////////////////////////////////////////// */
   app.use('/api/ax', axRoutes);
-  /* ////////////////////////////////////////////////////// */
-
-  app.use('/pdv', pdvRoutes);
-  app.use('/jsonreader5', jsonreader5Routes);
-  app.use('/remover-fundo', removerFundoRoutes);
-  app.use('/video-chat', videoChatRoutes);
 
   app.listen(PORT, HOST, () => {
-    logger.info(`FullTime Technology rodando em: http://${HOST}:${PORT}`);
+    logger.info(`FullTime ERP rodando em: http://${HOST}:${PORT}`);
     logger.info(`Banco MySQL "${DB_NAME}" conectado e pronto!`);
   });
 }

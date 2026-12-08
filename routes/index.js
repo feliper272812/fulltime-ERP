@@ -1,7 +1,7 @@
 /* =========================================================
   ARQUIVO: routes/index.js
 
-  ROTAS PRINCIPAIS, AUTENTICAÇÃO E TELAS GERAIS DO SISTEMA
+  ROTAS PRINCIPAIS E AUTENTICAÇÃO DO FULLTIME ERP
 
   Tecnologias:
 - Node.js
@@ -13,10 +13,8 @@
 ========================================================= */
 
 const express = require('express');
-const mysql = require('mysql2/promise');
-const { obterVitrinePorSlug } = require('../private/js/vitrine-config');
 const { hashPassword, verifyPassword, isPasswordHash } = require('../private/js/password-utils');
-const { dbConfig, DB_NAME, exigirAutenticacao, obterConexao } = require('../private/js/shared');
+const { exigirAutenticacao, obterConexao } = require('../private/js/shared');
 
 const router = express.Router();
 
@@ -53,7 +51,7 @@ async function importarListaUsuariosParaMySQL(conn, lista) {
   return importados;
 }
 
-// Rota inicial (Tela Terra + Modal de Login conectado ao MySQL)
+// Rota inicial (Tela Principal + Modal de Login conectado ao MySQL)
 router.get('/', async (req, res) => {
   let totalUsuarios = 0;
   let dbConectado = false;
@@ -108,7 +106,7 @@ router.post('/login', async (req, res) => {
 
     return res.json({
       sucesso: true,
-      mensagem: `Bem-vindo, ${user.usuario}! Sistema liberado.`,
+      mensagem: `Bem-vindo, ${user.usuario}! ERP liberado.`,
       usuario: req.session.usuario
     });
   } catch (err) {
@@ -170,6 +168,7 @@ router.post('/importar-usuarios', exigirAutenticacao, async (req, res) => {
     if (conn) await conn.end();
   }
 });
+
 // Rotas de Logout
 router.post('/logout', (req, res) => {
   req.session.destroy(() => {
@@ -183,29 +182,4 @@ router.get('/logout', (req, res) => {
   });
 });
 
-// Rotas de telas gerais do sistema
-router.get('/index-sistema', exigirAutenticacao, (req, res) => res.render('index/index-sistema'));
-router.get('/retaguarda', exigirAutenticacao, (req, res) => res.render('retaguarda/retaguarda'));
-router.get('/terra', exigirAutenticacao, async (req, res) => res.render('index/index-terra', { vitrine: await obterVitrinePorSlug('terra') }));
-
-// Rotas institucionais e perfis (views/institucional/)
-router.get('/about', exigirAutenticacao, async (req, res) => res.render('institucional/about', { vitrine: await obterVitrinePorSlug('about') }));
-router.get('/fulltime', exigirAutenticacao, async (req, res) => res.render('institucional/index-fulltime', { vitrine: await obterVitrinePorSlug('fulltime') }));
-router.get('/gabriel-constantino', exigirAutenticacao, async (req, res) => res.render('institucional/gabriel-constantino', { vitrine: await obterVitrinePorSlug('gabriel-constantino') }));
-router.get('/felipe', exigirAutenticacao, async (req, res) => res.render('institucional/felipe', { vitrine: await obterVitrinePorSlug('felipe') }));
-
-// Rotas de símbolos e páginas temáticas (views/simbolos/)
-router.get('/brasil', exigirAutenticacao, async (req, res) => res.render('simbolos/index-brasil', { vitrine: await obterVitrinePorSlug('brasil') }));
-router.get('/rs', exigirAutenticacao, async (req, res) => res.render('simbolos/index-rs', { vitrine: await obterVitrinePorSlug('rs') }));
-router.get('/canoas', exigirAutenticacao, async (req, res) => res.render('simbolos/index-canoas', { vitrine: await obterVitrinePorSlug('canoas') }));
-router.get('/sesc', exigirAutenticacao, async (req, res) => res.render('simbolos/index-sesc', { vitrine: await obterVitrinePorSlug('sesc') }));
-router.get('/constantino', exigirAutenticacao, async (req, res) => res.render('simbolos/index-constantino', { vitrine: await obterVitrinePorSlug('constantino') }));
-router.get('/pt', exigirAutenticacao, async (req, res) => res.render('simbolos/index-pt', { vitrine: await obterVitrinePorSlug('pt') }));
-
-router.get('/sistema', exigirAutenticacao, (req, res) => {
-  res.redirect('/index-sistema');
-});
-
 module.exports = router;
-
-
