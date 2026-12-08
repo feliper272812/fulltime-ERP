@@ -1,7 +1,7 @@
 {
-  "name": "fulltime-node",
+  "name": "fulltime-erp",
   "version": "1.0.0",
-  "description": "",
+  "description": "FullTime ERP - Gestão Administrativa, Cadastros, Orçamentos e Ordens de Serviço",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
