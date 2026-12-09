@@ -1,6 +1,29 @@
+<!-- =========================================================
+  ARQUIVO: views/partials/head.ejs
+
+  CABEÇALHO HTML GLOBAL (META TAGS, FAVICON, TEMAS E CSS)
+
+  Tecnologias:
+- HTML5
+- CSS3
+- Bootstrap 5.3
+- ExpressJS
+- EJS (Embedded JavaScript)
+
+  Tema:
+- Light
+- Dark
+- Auto
+
+  Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
+========================================================= -->
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= (typeof locals !== 'undefined' && locals.pageTitle) ? locals.pageTitle : ((typeof locals !== 'undefined' && locals.empresa && locals.empresa.nomeFantasia) ? locals.empresa.nomeFantasia : 'FullTime Technology') %></title>
+
+    <!-- FAVICON OFICIAL FULLTIME TECHNOLOGY -->
+    <link rel="icon" href="/images/fulltime-icones/favicon.ico" sizes="any">
 
     <!-- FALLBACKS (definidos ANTES de serem usados pelos onerror abaixo) -->
     <script>
