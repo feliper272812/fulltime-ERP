@@ -15,3 +15,5 @@ docs(git): atualiza histórico cronológico em mensagens_commit.txt
 feat(nginx): adiciona página estática amigável 503.html para indisponibilidade
 
 fix(server): adiciona tratadores globais de erro fatal para resiliência do cluster
+
+chore(scripts): adiciona sincronizador de módulos e habilita suporte a agentes no VS Code
