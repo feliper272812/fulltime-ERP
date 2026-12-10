@@ -19,3 +19,5 @@ fix(server): adiciona tratadores globais de erro fatal para resiliência do clus
 chore(scripts): adiciona sincronizador de módulos e habilita suporte a agentes no VS Code
 
 chore(ai): adiciona skills padronizadas da FullTime em .github/skills
+
+chore(ai): configura servidores MCP leves (filesystem, mysql e github) no VS Code
