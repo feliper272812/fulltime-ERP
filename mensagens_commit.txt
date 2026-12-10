@@ -25,3 +25,5 @@ chore(ai): configura servidores MCP leves (filesystem, mysql e github) no VS Cod
 style(creditos): ajusta contêiner para container-fluid ocupando a largura máxima da tela
 
 feat(creditos): conclui módulo de créditos e apresentação institucional no fulltime-ERP
+
+style(creditos): aplica janela sem rolagem externa apenas na apresentação e mantém CRUD livre
