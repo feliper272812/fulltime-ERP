@@ -21,3 +21,5 @@ chore(scripts): adiciona sincronizador de módulos e habilita suporte a agentes 
 chore(ai): adiciona skills padronizadas da FullTime em .github/skills
 
 chore(ai): configura servidores MCP leves (filesystem, mysql e github) no VS Code
+
+style(creditos): ajusta contêiner para container-fluid ocupando a largura máxima da tela
