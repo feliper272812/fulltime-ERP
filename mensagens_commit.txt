@@ -17,3 +17,5 @@ feat(nginx): adiciona página estática amigável 503.html para indisponibilidad
 fix(server): adiciona tratadores globais de erro fatal para resiliência do cluster
 
 chore(scripts): adiciona sincronizador de módulos e habilita suporte a agentes no VS Code
+
+chore(ai): adiciona skills padronizadas da FullTime em .github/skills
