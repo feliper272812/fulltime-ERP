@@ -322,6 +322,7 @@ async function iniciarServidor() {
   app.use('/', orcamentosRoutes);
   app.use('/os', ordensServicoRoutes);
   app.use('/api/ax', axRoutes);
+app.use("/api/search", require("./routes/smartSearchRoutes"));
 
   app.listen(PORT, HOST, () => {
     logger.info(`FullTime ERP rodando em: http://${HOST}:${PORT}`);
