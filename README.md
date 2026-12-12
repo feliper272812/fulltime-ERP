@@ -182,7 +182,7 @@ flowchart TD
     ├── .vscode/                         # extensions.json, mcp.json e settings.json portáveis
     ├── middlewares/                     # permissoesMiddleware.js (Admin vs Operador)
     ├── routes/                          # clientes/, axRoutes, usuarios, empresa, creditos, fornecedores, produtos, orcamentos, ordens-servico, index
-    ├── private/js/                      # shared, password-utils, session-secret, empresa-config, *-schema.js e *-utils.js
+    ├── private/js/                      # shared, password-utils, session-secret, empresa-config, temas-config, *-schema.js e *-utils.js
     ├── public/                          # 503.html, llms.txt, css/, js/ e images/ (fulltime-icones, Logotipos, Produtos, Usuarios)
     ├── views/                           # partials (erp-toolbar), index, empresa, usuarios, clientes, fornecedores, produtos, orcamentos, ordens-servico
     ├── scripts/                         # gerar-env.js, selecionar-empresa.js, extrair-commits.js, pos-alteracao-ia.js, sincronizar-modulos.ps1 e migrações
@@ -216,6 +216,19 @@ erDiagram
         MEDIUMTEXT data
     }
 
+    temas_sistema {
+        INT id PK "auto_increment"
+        VARCHAR slug UK
+        VARCHAR nome
+        VARCHAR icone
+        ENUM modo_base "light | dark"
+        JSON variaveis_json
+        INT ordem
+        TINYINT padrao_sistema
+        TINYINT ativo
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
     empresas {
         INT id PK "auto_increment"
         VARCHAR razao_social
