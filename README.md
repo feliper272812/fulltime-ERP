@@ -185,7 +185,7 @@ flowchart TD
     ├── private/js/                      # shared, password-utils, session-secret, empresa-config, *-schema.js e *-utils.js
     ├── public/                          # 503.html, llms.txt, css/, js/ e images/ (fulltime-icones, Logotipos, Produtos, Usuarios)
     ├── views/                           # partials (erp-toolbar), index, empresa, usuarios, clientes, fornecedores, produtos, orcamentos, ordens-servico
-    ├── scripts/                         # gerar-env.js, selecionar-empresa.js, extrair-commits.js, sincronizar-modulos.ps1 e migrações
+    ├── scripts/                         # gerar-env.js, selecionar-empresa.js, extrair-commits.js, pos-alteracao-ia.js, sincronizar-modulos.ps1 e migrações
     ├── data/                            # Arquivos JSON legados e backups de migração
     ├── test/                            # Suíte de testes automatizados (node --test) e testar-ax.ps1
     ├── logs/                            # Logs estruturados (Pino) e PIDs em logs/runtime/
