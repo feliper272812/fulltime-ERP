@@ -18,7 +18,7 @@ rem   Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
 rem =========================================================
 
 setlocal
-title FullTime Node - Encerrando Ambiente Portavel
+title FULLTIME ERP - Encerrando Ambiente Portavel
 
 set "ONLY_PORT="
 if not "%~1"=="" (
@@ -61,7 +61,7 @@ set "NEGRITO=%ESC%[1m"
 set "RESET=%ESC%[0m"
 
 echo %CIANO%========================================================%RESET%
-echo %NEGRITO%  ENCERRANDO AMBIENTE PORTAVEL - FULLTIME NODE%RESET%
+echo %NEGRITO%  ENCERRANDO AMBIENTE PORTAVEL - FULLTIME ERP%RESET%
 echo %CIANO%========================================================%RESET%
 echo.
 
@@ -297,3 +297,4 @@ if errorlevel 1 (
 )
 echo %VERDE%[OK]%RESET% Encerramento solicitado ao MySQL PID %NEGRITO%%MYSQL_PID%%RESET%.
 exit /b 0
+
