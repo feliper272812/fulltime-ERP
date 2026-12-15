@@ -1,3 +1,7 @@
+/* =========================================================
+   ARQUIVO: fulltime-ERP/scripts/migrate-users-json.js
+   Autor: Felipe Rodrigues - FullTime Technology (2026)
+   ========================================================= */
 const fs = require('fs');
 const path = require('path');
 const { hashPassword, isPasswordHash } = require('../private/js/password-utils');

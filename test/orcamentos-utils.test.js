@@ -1,3 +1,7 @@
+/* =========================================================
+   ARQUIVO: fulltime-ERP/test/orcamentos-utils.test.js
+   Autor: Felipe Rodrigues - FullTime Technology (2026)
+   ========================================================= */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { normalizarOrcamento } = require('../private/js/orcamentos-utils');
