@@ -1,9 +1,13 @@
-﻿/* =========================================================
+/* =========================================================
   ARQUIVO: server.js - FULLTIME ERP (OOP via FullTimeServer)
   Autor: Felipe Rodrigues - FullTime Technology (2026)
 ========================================================= */
 
-const { FullTimeServer } = require('../fulltime-core');
+const fs = require('fs');
+const coreIrmaoPath = path.resolve(__dirname, '..', 'fulltime-core');
+const { FullTimeServer } = fs.existsSync(coreIrmaoPath)
+  ? require(coreIrmaoPath)
+  : require('fulltime-core');
 
 class FullTimeERPServer extends FullTimeServer {
   constructor() {
