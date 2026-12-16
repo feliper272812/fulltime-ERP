@@ -13,7 +13,7 @@ const os   = require('os');
 // CONFIGURAÇÃO
 // -------------------------------------------------
 const sourceDir  = path.resolve(__dirname);                 // raiz do projeto
-const backupName = 'fulltime-node-backup-' + Date.now();   // ex.: fulltime-node-backup-1700000000000
+const backupName = path.basename(sourceDir) + '-backup-' + Date.now();   // ex.: fulltime-ERP-backup-1700000000000
 const targetDir  = path.join(os.homedir(), 'Downloads', backupName);
 
 /**

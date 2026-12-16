@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    ARQUIVO: test/ax-routes.test.js
    Testes automatizados das rotas Agent Experience (AX)
    Autor: Felipe Rodrigues - FullTime Technology
@@ -61,7 +61,7 @@ describe('Rotas Agent Experience (/api/ax)', () => {
     assert.equal(res.status, 200);
 
     const body = await res.json();
-    assert.equal(body.sistema, 'fulltime-node');
+    assert.equal(body.sistema, require('path').basename(require('path').resolve(__dirname, '..')));
     assert.equal(body.status, 'online');
     assert.ok(Array.isArray(body.modulosAtivos));
     assert.ok(body.modulosAtivos.length > 0);

@@ -142,7 +142,7 @@ function gerarMarkdown() {
     for (const m of mcps) {
       let exemploMcp = "Use o servidor MCP para consultar o contexto do projeto.";
       if (m.nome === "filesystem") {
-        exemploMcp = "Compare o arquivo @views/empresa.ejs do fulltime-node com @views/index.ejs deste projeto.";
+        exemploMcp = "Compare o arquivo @views/empresa.ejs do fulltime-core com @views/index.ejs deste projeto.";
       } else if (m.nome === "git") {
         exemploMcp = "Verifique o git status e o diff das alterações atuais antes de preparar o commit.";
       }
