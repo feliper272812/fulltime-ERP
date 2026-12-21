@@ -1,109 +1,84 @@
-Commit inicial: base copiada do fulltime-node para o fulltime-ERP
-
-Refatora projeto para FullTime ERP: remove modulos de sistema/PDV e padroniza tabelas em 1 linha
-
-Atualiza nome e descricao do projeto no package.json
-
-feat: adiciona icones oficiais FullTime, favicon nas views e launcher Linux MATE
-
-feat: adiciona criacao automatica de atalhos no Windows, Linux (MATE) e Android (Termux)
-
-feat(scripts): adiciona instaladores Linux/Termux e condiciona Nginx por ambiente
-
-docs(git): atualiza histórico cronológico em mensagens_commit.txt
-
-feat(nginx): adiciona página estática amigável 503.html para indisponibilidade
-
-fix(server): adiciona tratadores globais de erro fatal para resiliência do cluster
-
-chore(scripts): adiciona sincronizador de módulos e habilita suporte a agentes no VS Code
-
-chore(ai): adiciona skills padronizadas da FullTime em .github/skills
-
-chore(ai): configura servidores MCP leves (filesystem, mysql e github) no VS Code
-
-style(creditos): ajusta contêiner para container-fluid ocupando a largura máxima da tela
-
-feat(creditos): conclui módulo de créditos e apresentação institucional no fulltime-ERP
-
-style(creditos): aplica janela sem rolagem externa apenas na apresentação e mantém CRUD livre
-
-style(creditos): trava viewport 100vh sem barra de rolagem externa na apresentação
-
-style(creditos): remove cards individuais na apresentação e posiciona título verde acima do logotipo compacto
-
-style(creditos): aplica grid CSS autoajustável com tamanho uniforme e rolagem sob demanda
-
-refactor(creditos): padroniza logotipos em public/images/Logotipos e sincroniza entre os projetos
-
-style(creditos): amplia tamanho dos logotipos em 30% na tela de apresentação
-
-style(creditos): amplia tamanho dos logotipos em mais 30% na tela de apresentação
-
-docs: atualiza README.md com arquitetura multiplataforma, CLI e modelo ER
-
-chore: remove arquivos temporarios da raiz
-
-feat(permissoes): adiciona controle administrativo para Creditos (Apoiadores)
-
-docs: atualiza historico de commits
-
-feat(ax): adiciona skills multi-projeto, mcp.json e permissoes de creditos
-
-docs: atualiza historico de commits
-
-feat(ia): configura MCPs portaveis, regras multiplataforma e manual incremental de skills
-
-feat(busca): implementa filtro inteligente por coluna com deteccao semantica
-
-docs: atualiza historico de commits
-
-feat(ax): adiciona trigger e skill de controle de pendencias
-
-feat: permissões de Créditos (Apoiadores) e ajustes gerais
-
-chore: remove backup temporario server.js.bak
-
-docs: atualiza historico de commits
-
-docs: atualiza historico de commits
-
-fix(search): corrige filtros dinamicos em fornecedores, regex semantica e busca de CNPJ
-
-refactor(empresa): padroniza select de UF com lista centralizada ESTADOS de shared.js
-
-fix(usuarios): adiciona rota /usuarios/perfil e vincula item Perfil no dropdown
-
-feat(ai): adiciona skills de backup/usb, gatilho pos-alteracao e MCPs memory/fetch
-
-docs(readme): documenta gatilho pos-alteracao-ia.js e servidores MCP
-
-feat(empresa): adiciona configuracao white-label de logotipos com modal upload/host/url
-
-refactor(empresa): exibe seletor de logotipos como painel na coluna direita
-
-docs(readme): documenta campos white-label de logotipo da empresa
-
-feat(temas): implementa temas dinamicos Bootstrap 5.3 via MySQL (FullTime Light/Dark) e remove cores hard-coded
-
-fix(temas): inclui tokens RGB e sutis completos do Bootstrap 5.3 na tabela temas_sistema
-
-feat(temas): adiciona aba de gerenciamento de temas e 4 temas padrao protegidos em /empresa
-
-feat(temas): permite pre-visualizacao temporaria na tela ao clicar na linha do tema
-
-fix(temas): inicializa listener de pre-visualizacao antes do retorno antecipado da aba empresa
-
-fix(temas): remove fechamento duplicado em configEmpresa.js
-
-refactor(temas): adota semantica Bootstrap 5.3 (bg-primary) mantendo FullTime Light/Dark verdes
-
-feat(temas): cadastra catalogo dos 26 temas Bootswatch 5.3 no MySQL (30 temas no total)
-
-fix(temas): garante ordem 1 e 2 para Tema FullTime Light e Dark
-
-docs(readme): atualiza descricao para suporte nativo a 30 temas diferentes
-
-chore(mcp): configura cache portavel .npm-cache e corrige pacote npm mcp-fetch-server
-
-feat(dom): adiciona barramento central de eventos OOP FTDomBus
+21/12/2026 10:54 | e333feb | refactor(erp): centraliza retaguarda no @fulltime/core e atualiza governanca IA (.clinerules/mcp)
+19/12/2026 12:17 | e7cd8d0 | test(fulltime-ERP): alinhar mocks e suites unitarias ao workspace @fulltime/core
+18/12/2026 18:45 | 96240bb | refactor(fulltime-ERP): adotar workspace @fulltime/core e centralizar skills na raiz
+18/12/2026 12:57 | c457923 | refactor(fulltime-ERP): adotar barra de navegacao dinamica e dropdown centralizados do fulltime-core
+18/12/2026 10:24 | ccd76bb | refactor(erp): desduplicar rotas, schemas, views e assets ja centralizados no fulltime-core
+17/12/2026 15:59 | 1eb729a | fix(ui): sincronizar FTDomBus (ActionPlugin) e controle de temas com o core
+17/12/2026 12:15 | acafe31 | Revert "feat(backoffice): separar Retaguarda no PDV e Administracao nos demais sistemas"
+17/12/2026 11:02 | 26f096b | feat(backoffice): separar Retaguarda no PDV e Administracao nos demais sistemas
+17/12/2026 09:52 | b5503ef | fix(readme): corrigir prefixo https da URL do GitHub
+17/12/2026 09:47 | ea53cf3 | fix(readme): inserir barra na URL do GitHub
+17/12/2026 09:43 | ebc340f | docs(readme): limpar secoes residuais e corrigir titulo fulltime-core
+17/12/2026 09:40 | d4032e0 | docs(readme): corrigir links da documentacao centralizada
+16/12/2026 18:22 | d2c35fe | docs: corrigir nome fulltime-core no subtitulo do README
+16/12/2026 18:20 | f78eb3a | docs(hub-and-spoke): centralizar guias comuns no core e linkar nos satelites
+16/12/2026 15:32 | e6d964b | refactor(partials): centralizar partials comuns no hub e adicionar permissao pdv
+16/12/2026 12:03 | c698059 | feat(creditos): preservar nome original dos logotipos e centralizar no core
+16/12/2026 10:45 | ad2a67e | feat(arch): consolidar arquitetura Hub-and-Spoke, guardrails e grid 3x3
+15/12/2026 16:07 | 52143c8 | chore: atualiza scripts portateis, graphql, clinerules e templates
+15/12/2026 12:42 | c50df80 | fix(core): monta URL do fulltime-core.git dinamicamente contra truncamento
+15/12/2026 12:37 | b94ea1b | feat(core): adiciona resolucao hibrida e auto-clone do fulltime-core para usuarios publicos
+15/12/2026 12:29 | 8c9ea59 | chore(audit): marca queries SQL validadas por whitelist com audit-ok
+15/12/2026 12:21 | 5e91a24 | docs(headers): padroniza cabecalho de autoria FullTime Technology nos arquivos do projeto
+15/12/2026 12:15 | aef3498 | refactor(ui): conclui migracao completa de listeners e onclick para FTDomBus
+15/12/2026 12:04 | a6a2198 | refactor(ui): migra cadProdutos e cadOrcamentos para FTDomBus (data-ft-action)
+15/12/2026 11:47 | 649ffba | docs(core): vincula documentacao central fulltime-core e atualiza MCP/Skills
+14/12/2026 12:52 | f6ed2bc | ui(creditos): aplica grade compacta auto-organizada na tela administrativa de apoiadores
+14/12/2026 10:51 | 123e7f9 | docs: padroniza diagramas Mermaid horizontais (LR) com cores distintas para NGINX, Node e MySQL
+14/12/2026 10:35 | e195cc2 | docs: renomeia ReadMe para Docs e adiciona documentacao tecnica da arquitetura OOP, DOM, RBAC e modulos
+14/12/2026 10:17 | 73ade0f | feat(core): migra servidores para FullTimeServer OOP, unifica shared/permissoes, menu Retaguarda e ajusta badges
+12/12/2026 17:45 | f56909c | feat(dom): adiciona barramento central de eventos OOP FTDomBus
+12/12/2026 14:33 | 31c1ecc | chore(mcp): configura cache portavel .npm-cache e corrige pacote npm mcp-fetch-server
+12/12/2026 14:22 | f003721 | docs(readme): atualiza descricao para suporte nativo a 30 temas diferentes
+12/12/2026 14:14 | b51040f | fix(temas): garante ordem 1 e 2 para Tema FullTime Light e Dark
+12/12/2026 14:10 | e7a5411 | feat(temas): cadastra catalogo dos 26 temas Bootswatch 5.3 no MySQL (30 temas no total)
+12/12/2026 14:00 | 6219044 | refactor(temas): adota semantica Bootstrap 5.3 (bg-primary) mantendo FullTime Light/Dark verdes
+12/12/2026 13:48 | b92429f | fix(temas): remove fechamento duplicado em configEmpresa.js
+12/12/2026 13:46 | ea8a689 | fix(temas): inicializa listener de pre-visualizacao antes do retorno antecipado da aba empresa
+12/12/2026 13:41 | 944c043 | feat(temas): permite pre-visualizacao temporaria na tela ao clicar na linha do tema
+12/12/2026 13:36 | 5e5ea9b | feat(temas): adiciona aba de gerenciamento de temas e 4 temas padrao protegidos em /empresa
+12/12/2026 13:13 | 00bef11 | fix(temas): inclui tokens RGB e sutis completos do Bootstrap 5.3 na tabela temas_sistema
+12/12/2026 13:05 | fe5e48d | feat(temas): implementa temas dinamicos Bootstrap 5.3 via MySQL (FullTime Light/Dark) e remove cores hard-coded
+12/12/2026 12:21 | 412ab4f | docs(readme): documenta campos white-label de logotipo da empresa
+12/12/2026 12:17 | 311cb3c | refactor(empresa): exibe seletor de logotipos como painel na coluna direita
+12/12/2026 12:11 | 7ec19b5 | feat(empresa): adiciona configuracao white-label de logotipos com modal upload/host/url
+12/12/2026 11:54 | e8cad41 | docs(readme): documenta gatilho pos-alteracao-ia.js e servidores MCP
+12/12/2026 11:43 | 835d80f | feat(ai): adiciona skills de backup/usb, gatilho pos-alteracao e MCPs memory/fetch
+12/12/2026 10:42 | 54628d6 | fix(usuarios): adiciona rota /usuarios/perfil e vincula item Perfil no dropdown
+12/12/2026 10:28 | d162f66 | refactor(empresa): padroniza select de UF com lista centralizada ESTADOS de shared.js
+12/12/2026 09:48 | da7d2c8 | fix(search): corrige filtros dinamicos em fornecedores, regex semantica e busca de CNPJ
+11/12/2026 18:54 | 09834ac | docs: atualiza historico de commits
+11/12/2026 18:53 | 661eb5b | docs: atualiza historico de commits
+11/12/2026 18:53 | 296bbde | chore: remove backup temporario server.js.bak
+11/12/2026 18:51 | 088b916 | feat: permiss├Áes de Cr├®ditos (Apoiadores) e ajustes gerais
+11/12/2026 18:35 | 4a14e1a | feat(ax): adiciona trigger e skill de controle de pendencias
+11/12/2026 18:24 | a47bad8 | docs: atualiza historico de commits
+11/12/2026 18:24 | d3b003c | feat(busca): implementa filtro inteligente por coluna com deteccao semantica
+11/12/2026 16:10 | 1c5dc30 | feat(ia): configura MCPs portaveis, regras multiplataforma e manual incremental de skills
+11/12/2026 13:23 | 85d2989 | docs: atualiza historico de commits
+11/12/2026 13:23 | b330461 | feat(ax): adiciona skills multi-projeto, mcp.json e permissoes de creditos
+11/12/2026 12:55 | 0927693 | docs: atualiza historico de commits
+11/12/2026 12:55 | a23b726 | feat(permissoes): adiciona controle administrativo para Creditos (Apoiadores)
+11/12/2026 11:46 | 86ec7ea | chore: remove arquivos temporarios da raiz
+11/12/2026 11:45 | 1660062 | docs: atualiza README.md com arquitetura multiplataforma, CLI e modelo ER
+10/12/2026 18:50 | 03ca602 | style(creditos): amplia tamanho dos logotipos em mais 30% na tela de apresenta├º├úo
+10/12/2026 18:49 | 9c9d70d | style(creditos): amplia tamanho dos logotipos em 30% na tela de apresenta├º├úo
+10/12/2026 18:35 | f623a99 | refactor(creditos): padroniza logotipos em public/images/Logotipos e sincroniza entre os projetos
+10/12/2026 18:25 | 27deaca | style(creditos): aplica grid CSS autoajust├ível com tamanho uniforme e rolagem sob demanda
+10/12/2026 18:22 | a6e4381 | style(creditos): remove cards individuais na apresenta├º├úo e posiciona t├¡tulo verde acima do logotipo compacto
+10/12/2026 18:03 | 6783bf6 | style(creditos): trava viewport 100vh sem barra de rolagem externa na apresenta├º├úo
+10/12/2026 18:01 | 0b5e362 | style(creditos): aplica janela sem rolagem externa apenas na apresenta├º├úo e mant├®m CRUD livre
+10/12/2026 17:59 | cbb288b | feat(creditos): conclui m├│dulo de cr├®ditos e apresenta├º├úo institucional no fulltime-ERP
+10/12/2026 17:57 | 10dd66b | style(creditos): ajusta cont├¬iner para container-fluid ocupando a largura m├íxima da tela
+10/12/2026 17:13 | 6ae8832 | chore(ai): configura servidores MCP leves (filesystem, mysql e github) no VS Code
+10/12/2026 17:05 | 9c7a6ee | chore(ai): adiciona skills padronizadas da FullTime em .github/skills
+10/12/2026 14:51 | 96124c2 | chore(scripts): adiciona sincronizador de m├│dulos e habilita suporte a agentes no VS Code
+10/12/2026 13:30 | 2a5dc25 | fix(server): adiciona tratadores globais de erro fatal para resili├¬ncia do cluster
+10/12/2026 13:27 | a0baf7f | feat(nginx): adiciona p├ígina est├ítica amig├ível 503.html para indisponibilidade
+10/12/2026 12:52 | 7b8c5a7 | docs(git): atualiza hist├│rico cronol├│gico em mensagens_commit.txt
+10/12/2026 12:50 | 1d7dbf6 | feat(scripts): adiciona instaladores Linux/Termux e condiciona Nginx por ambiente
+09/12/2026 14:18 | 854e573 | feat: adiciona criacao automatica de atalhos no Windows, Linux (MATE) e Android (Termux)
+09/12/2026 14:11 | 6061ed8 | feat: adiciona icones oficiais FullTime, favicon nas views e launcher Linux MATE
+08/12/2026 18:59 | a7bdabc | Atualiza nome e descricao do projeto no package.json
+08/12/2026 11:50 | fa581de | Refatora projeto para FullTime ERP: remove modulos de sistema/PDV e padroniza tabelas em 1 linha
+08/12/2026 10:59 | 7c20830 | Commit inicial: base copiada do fulltime-node para o fulltime-ERP
