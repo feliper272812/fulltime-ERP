@@ -44,6 +44,7 @@ const {
   idValido,
   escaparCampoCSV,
   filtrarComContadores,
+  paginarRegistros,
   dataHoraParaMySQL: dataHoraProdutoParaMySQL,
   dataHoraDoMySQL: dataHoraProdutoDoMySQL,
   formatarDataBR: formatarDataBRProduto
@@ -144,10 +145,11 @@ router.get('/produtos', exigirAutenticacao, exigirPermissao('produtos', 'visuali
   const busca = typeof req.query.q === 'string' ? req.query.q.trim() : '';
   try {
     conn = await obterConexao();
-    const { itens: produtos, opcoesCamposBusca, camposSelecionados } = await consultarProdutos(conn, busca, false, req.query.campos);
+    const { itens: produtosFiltrados, opcoesCamposBusca, camposSelecionados } = await consultarProdutos(conn, busca, false, req.query.campos);
+    const { itens: produtos, paginacao } = paginarRegistros(produtosFiltrados, req.query);
     res.render('produtos/tabProdutos', {
       uiSchema: SCHEMA_PRODUTOS, formatarValorUi,
-      produtos, opcoesCamposBusca, camposSelecionados,
+      produtos, paginacao, opcoesCamposBusca, camposSelecionados,
       busca,
       mensagem: typeof req.query.mensagem === 'string' ? req.query.mensagem : '',
       formatarDataBR: formatarDataBRProduto,

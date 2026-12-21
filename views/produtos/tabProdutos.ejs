@@ -109,7 +109,7 @@
                     <%- include('../partials/ui-tab', {
                         schema: uiSchema,
                         registros: listaProdutos,
-                        formatarValorUi,
+                        formatarValorUi, paginacao: typeof paginacao !== 'undefined' ? paginacao : null,
                         podeEditar: podeEditarProduto,
                         podeVisualizar: podeVisualizarProduto,
                         podeExcluir: podeExcluirProduto

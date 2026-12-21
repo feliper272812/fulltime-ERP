@@ -42,6 +42,7 @@ const {
   idValido,
   escaparCampoCSV,
   filtrarComContadores,
+  paginarRegistros,
   dataHoraParaMySQL: dataHoraOrcamentoParaMySQL,
   dataHoraDoMySQL: dataHoraOrcamentoDoMySQL,
   formatarDataBR: formatarDataBRProduto
@@ -142,10 +143,11 @@ router.get('/orcamentos', exigirAutenticacao, exigirPermissao('orcamentos', 'vis
   const busca = typeof req.query.q === 'string' ? req.query.q.trim() : '';
   try {
     conn = await obterConexao();
-    const { itens: orcamentos, opcoesCamposBusca, camposSelecionados } = await consultarOrcamentos(conn, busca, req.query.campos);
+    const { itens: orcamentosFiltrados, opcoesCamposBusca, camposSelecionados } = await consultarOrcamentos(conn, busca, req.query.campos);
+    const { itens: orcamentos, paginacao } = paginarRegistros(orcamentosFiltrados, req.query);
     res.render('orcamentos/tabOrcamentos', {
       uiSchema: SCHEMA_ORC, formatarValorUi,
-      orcamentos, opcoesCamposBusca, camposSelecionados,
+      orcamentos, paginacao, opcoesCamposBusca, camposSelecionados,
       busca,
       mensagem: typeof req.query.mensagem === 'string' ? req.query.mensagem : '',
       formatarDataBR: formatarDataBRProduto,

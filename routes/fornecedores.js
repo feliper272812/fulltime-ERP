@@ -45,6 +45,7 @@ const {
   idValido,
   escaparCampoCSV,
   filtrarComContadores,
+  paginarRegistros,
   normalizarCNPJ: normalizarCNPJFornecedor,
   validarCNPJ: validarCNPJFornecedor,
   formatarCNPJ: formatarCNPJFornecedor,
@@ -153,10 +154,11 @@ router.get('/', exigirAutenticacao, exigirPermissao('fornecedores', 'visualizar'
       camposSelecionados,
       opcoesCamposBusca
     } = await consultarFornecedores(conn, busca, req.query.campos);
+    const { itens: fornecedoresPaginados, paginacao } = paginarRegistros(fornecedores, req.query);
     const mensagem = typeof req.query.mensagem === 'string' ? req.query.mensagem : '';
     res.render('fornecedores/tabFornecedores', {
       uiSchema: SCHEMA_FORN, formatarValorUi,
-      fornecedores,
+      fornecedores: fornecedoresPaginados, paginacao,
       busca,
       mensagem,
       camposSelecionados,
@@ -177,6 +179,7 @@ router.get('/exportar.csv', exigirAutenticacao, exigirPermissao('fornecedores', 
   try {
     conn = await obterConexao();
     const { itens: fornecedores } = await consultarFornecedores(conn, busca, req.query.campos);
+    const { itens: fornecedoresPaginados, paginacao } = paginarRegistros(fornecedores, req.query);
     const cabecalho = [
       'ID', 'Razão Social', 'CNPJ', 'Nome Fantasia', 'Inscrição Estadual',
       'Data de Abertura', 'Porte', 'Regime Tributário', 'Responsável', 'Cargo',

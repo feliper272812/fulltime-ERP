@@ -46,6 +46,7 @@ const {
   idValido,
   escaparCampoCSV,
   filtrarComContadores,
+  paginarRegistros,
   formatarDataBR,
   dataHoraParaMySQL: dataHoraOrdemServicoParaMySQL
 } = _sharedCore;
@@ -138,10 +139,11 @@ router.get('/', exigirAutenticacao, exigirPermissao('ordens_servico', 'visualiza
   const busca = typeof req.query.q === 'string' ? req.query.q.trim() : '';
   try {
     conn = await obterConexao();
-    const { itens: ordens, opcoesCamposBusca, camposSelecionados } = await consultarOrdensServico(conn, busca, req.query.campos);
+    const { itens: ordensFiltradas, opcoesCamposBusca, camposSelecionados } = await consultarOrdensServico(conn, busca, req.query.campos);
+    const { itens: ordens, paginacao } = paginarRegistros(ordensFiltradas, req.query);
     res.render('ordens-servico/tabOrdensServico', {
       uiSchema: SCHEMA_OS, formatarValorUi,
-      ordens, opcoesCamposBusca, camposSelecionados,
+      ordens, paginacao, opcoesCamposBusca, camposSelecionados,
       busca,
       mensagem: typeof req.query.mensagem === 'string' ? req.query.mensagem : '',
       formatarDataBR,
